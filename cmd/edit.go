@@ -42,8 +42,11 @@ func runEditCmd(cmd *cobra.Command, args []string) {
 	dir, err := os.MkdirTemp(os.TempDir(), "secrets-manager-")
 	cobra.CheckErr(err)
 
-	defer os.RemoveAll(dir) // clean up
-
+	defer func() {
+		if err := os.RemoveAll(dir); err != nil {
+			logger.Printf("WARN - failed to remove temporary directory: %s\n", dir)
+		}
+	}()
 	tmpFile := createTempFile(secrets, dir)
 
 	plainTextContent := openTempFile(tmpFile)
