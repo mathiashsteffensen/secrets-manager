@@ -1,19 +1,3 @@
-/*
-Copyright © 2021 Mathias H Steffensen mathiashsteffensen@protonmail.com
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
-
 package cmd
 
 import (
@@ -24,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/mathiashsteffensen/secrets-manager/crypto"
-	FileHelpers "github.com/mathiashsteffensen/secrets-manager/file_helpers"
+	"github.com/mathiashsteffensen/secrets-manager/internal/crypto"
+	"github.com/mathiashsteffensen/secrets-manager/internal/files"
 
 	"github.com/spf13/cobra"
 )
@@ -47,11 +31,11 @@ func runEditCmd(cmd *cobra.Command, args []string) {
 
 	secrets := make([]byte, 0)
 
-	encryptedSecrets, err := FileHelpers.LoadFile(secretsFile)
+	encryptedSecrets, err := files.Load(secretsFile)
 	if !errors.Is(err, os.ErrNotExist) {
 		cobra.CheckErr(err)
 
-		secrets, err = FileHelpers.Decrypt(encryptedSecrets, key)
+		secrets, err = files.Decrypt(encryptedSecrets, key)
 		cobra.CheckErr(err)
 	}
 
@@ -77,7 +61,6 @@ func readKeyFile() []byte {
 	cobra.CheckErr(err)
 
 	key, err := os.ReadFile(absKeyFile)
-
 	if err != nil {
 		if strings.Contains(err.Error(), "no such file or directory") {
 			logger.Printf("\nNo key file exists in the specified location %s\n\n", absKeyFile)
@@ -97,7 +80,7 @@ func saveEncryptedSecretsFile(content []byte) (location string) {
 	location, err := filepath.Abs(secretsFile)
 	cobra.CheckErr(err)
 
-	err = os.WriteFile(location, content, 0777)
+	err = os.WriteFile(location, content, 0o777)
 	cobra.CheckErr(err)
 
 	return
@@ -106,7 +89,7 @@ func saveEncryptedSecretsFile(content []byte) (location string) {
 func createTempFile(content []byte, dir string) string {
 	tmp := filepath.Join(dir, "secrets.edit.yml")
 
-	if err := os.WriteFile(tmp, content, 0666); err != nil {
+	if err := os.WriteFile(tmp, content, 0o666); err != nil {
 		logger.Fatal(err)
 	}
 

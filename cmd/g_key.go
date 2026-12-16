@@ -18,11 +18,12 @@ package cmd
 
 import (
 	"fmt"
-	"github.com/mathiashsteffensen/secrets-manager/crypto"
-	"github.com/spf13/cobra"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"strconv"
+
+	"github.com/mathiashsteffensen/secrets-manager/internal/crypto"
+	"github.com/spf13/cobra"
 )
 
 // gKeyCmd represents the g:key command
@@ -65,7 +66,7 @@ func runGKeyCmd(cmd *cobra.Command, args []string) {
 
 	cobra.CheckErr(err)
 
-	err = ioutil.WriteFile(absKeyFile, randomBytes, 0777)
+	err = os.WriteFile(absKeyFile, randomBytes, 0o777)
 
 	cobra.CheckErr(err)
 

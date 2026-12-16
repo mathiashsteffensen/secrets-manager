@@ -1,35 +1,32 @@
 package cmd
 
 import (
-	"github.com/spf13/cobra"
-	"github.com/stretchr/testify/assert"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/spf13/cobra"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestRunEditCmd(t *testing.T) {
-	cobraCmd := cobra.Command{}
-	var args []string
+	t.Setenv("EDITOR", "true")
 
-	err := os.Setenv("EDITOR", "cat")
-	assert.Nil(t, err)
+	originalSecretsFile := secretsFile
+	t.Cleanup(func() { secretsFile = originalSecretsFile })
 
-	defer func() {
-		r := recover()
-		assert.Nil(t, r)
-	}()
+	dir := t.TempDir()
+	encryptedSecrets, err := os.ReadFile(originalSecretsFile)
+	require.NoError(t, err)
 
-	runEditCmd(&cobraCmd, args)
+	secretsFile = filepath.Join(dir, "secrets.yml.enc")
+	require.NoError(t, os.WriteFile(secretsFile, encryptedSecrets, 0o600))
+	runEditCmd(&cobra.Command{}, nil)
 
-	secretsFile = "../config/config.yml.enc"
-
-	runEditCmd(&cobraCmd, args)
-
-	err = os.Remove(secretsFile)
-	assert.Nil(t, err)
-
-	secretsFile = "../config/secrets.yml.enc"
+	secretsFile = filepath.Join(dir, "new.yml.enc")
+	runEditCmd(&cobra.Command{}, nil)
+	assert.FileExists(t, secretsFile)
 }
 
 func TestOpenTempFileConnectsEditorToTerminal(t *testing.T) {

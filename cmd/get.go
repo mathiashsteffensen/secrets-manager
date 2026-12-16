@@ -18,7 +18,8 @@ package cmd
 
 import (
 	"fmt"
-	AppConfig "github.com/mathiashsteffensen/secrets-manager/app_config"
+
+	"github.com/mathiashsteffensen/secrets-manager/appconfig"
 
 	"github.com/spf13/cobra"
 )
@@ -43,15 +44,15 @@ func runGetCmd(_ *cobra.Command, args []string) {
 	}
 
 	if secretsFile != "" && keyFile != "" {
-		_ = AppConfig.LoadEncrypted(secretsFile, keyFile)
+		_ = appconfig.LoadEncrypted(secretsFile, keyFile)
 	}
 
 	for _, file := range envFiles {
-		err := AppConfig.Load(file)
+		err := appconfig.Load(file)
 		cobra.CheckErr(err)
 	}
 
-	value := AppConfig.MustGet[any](args[0])
+	value := appconfig.MustGet[any](args[0])
 
 	fmt.Print(value)
 }

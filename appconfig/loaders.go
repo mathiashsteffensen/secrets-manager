@@ -1,27 +1,14 @@
-/*
-Copyright © 2021 Mathias H Steffensen mathiashsteffensen@protonmail.com
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
-
-package AppConfig
+// Package appconfig is the Go API for the secrets-manger tool.
+// It provides loaders and getters to help you access your secrets and configuration in your Go app.
+package appconfig
 
 import (
 	"embed"
 	"errors"
+
 	"github.com/ghodss/yaml"
 	"github.com/ieee0824/go-deepmerge"
-	FileHelpers "github.com/mathiashsteffensen/secrets-manager/file_helpers"
+	"github.com/mathiashsteffensen/secrets-manager/internal/files"
 )
 
 type Config = map[string]any
@@ -40,9 +27,9 @@ func SetFS(newFs *embed.FS) {
 
 func loadFile(path string) ([]byte, error) {
 	if fs == nil {
-		return FileHelpers.LoadFile(path)
+		return files.Load(path)
 	} else {
-		return FileHelpers.LoadFileFS(fs, path)
+		return files.LoadFS(fs, path)
 	}
 }
 
@@ -57,7 +44,7 @@ func LoadEncrypted(secretsLocation string, keyLocation string) (err error) {
 		return
 	}
 
-	decrypted, err := FileHelpers.Decrypt(secrets, key)
+	decrypted, err := files.Decrypt(secrets, key)
 	if err != nil {
 		return
 	}
@@ -101,7 +88,6 @@ func mergeConfig(bytes []byte) (err error) {
 	newConfig := Config{}
 
 	err = yaml.Unmarshal(bytes, &newConfig)
-
 	if err != nil {
 		return
 	}

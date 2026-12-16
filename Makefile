@@ -4,7 +4,7 @@ default:
 	make fmt lint test
 
 test:
-	go test ./cmd ./app_config ./crypto ./file_helpers --cover
+	go test ./... --cover
 
 lint:
 	staticcheck ./...

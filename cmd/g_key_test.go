@@ -1,12 +1,12 @@
 package cmd
 
 import (
-	"github.com/spf13/cobra"
-	"github.com/stretchr/testify/assert"
-	"io/ioutil"
 	"os"
 	"strconv"
 	"testing"
+
+	"github.com/spf13/cobra"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestRunGKeyCmd(t *testing.T) {
@@ -30,7 +30,7 @@ func TestRunGKeyCmd(t *testing.T) {
 
 		runGKeyCmd(&cobraCmd, args)
 
-		key, err := ioutil.ReadFile(keyFile)
+		key, err := os.ReadFile(keyFile)
 		assert.Nil(t, err)
 
 		assert.Equal(t, keyLength, strconv.Itoa(len(key)))

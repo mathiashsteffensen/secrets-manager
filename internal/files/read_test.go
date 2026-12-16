@@ -1,16 +1,17 @@
-package FileHelpers
+package files
 
 import (
-	"github.com/stretchr/testify/assert"
 	"os"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestReadEncryptedSecretsFile(t *testing.T) {
-	key, err := os.ReadFile("../config/master.key")
+	key, err := os.ReadFile("../../config/master.key")
 	assert.Nil(t, err)
 
-	secrets, err := LoadFile("../config/secrets.yml.enc")
+	secrets, err := Load("../../config/secrets.yml.enc")
 	assert.Nil(t, err)
 
 	contents, err := Decrypt(secrets, key)
@@ -22,7 +23,7 @@ func TestReadEncryptedSecretsFile(t *testing.T) {
 }
 
 func TestLoadFile(t *testing.T) {
-	contents, err := LoadFile("../config/env.yml")
+	contents, err := Load("../../config/env.yml")
 	assert.Nil(t, err)
 
 	expectedContents := `production:

@@ -1,11 +1,13 @@
-package FileHelpers
+// Package files has disk i/o helpers
+package files
 
 import (
 	"embed"
 	"encoding/base64"
-	"github.com/mathiashsteffensen/secrets-manager/crypto"
 	"os"
 	"path/filepath"
+
+	"github.com/mathiashsteffensen/secrets-manager/internal/crypto"
 )
 
 func Decrypt(secrets []byte, key []byte) (decrypted []byte, err error) {
@@ -19,7 +21,7 @@ func Decrypt(secrets []byte, key []byte) (decrypted []byte, err error) {
 	return
 }
 
-func LoadFile(relativePath string) (contents []byte, err error) {
+func Load(relativePath string) (contents []byte, err error) {
 	absolutePath, err := filepath.Abs(relativePath)
 	if err != nil {
 		return
@@ -29,6 +31,6 @@ func LoadFile(relativePath string) (contents []byte, err error) {
 	return
 }
 
-func LoadFileFS(fs *embed.FS, path string) (contents []byte, err error) {
+func LoadFS(fs *embed.FS, path string) (contents []byte, err error) {
 	return fs.ReadFile(path)
 }
