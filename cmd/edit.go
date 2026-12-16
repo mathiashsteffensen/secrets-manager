@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/mathiashsteffensen/secrets-manager/internal/crypto"
-	"github.com/mathiashsteffensen/secrets-manager/internal/files"
+	"github.com/mathiashsteffensen/secrets-manager/v2/internal/crypto"
+	"github.com/mathiashsteffensen/secrets-manager/v2/internal/files"
 
 	"github.com/spf13/cobra"
 )

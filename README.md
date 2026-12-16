@@ -15,19 +15,19 @@ Files are encrypted using AES (https://en.wikipedia.org/wiki/Advanced_Encryption
 Main features:
 
 * CLI tools for editing and managing encrypted secrets
-* AppConfig
+* Go configuration API
     * Load encrypted YAML files
     * Merge encrypted secrets with other YAML config files
     * Check if keys exist before attempting to fetch their values for easy error handling
-    * Alternatively just call AppConfig.MustGet("key") and let it panic
-    * Fetch deeply nested keys with simple dot notation AppConfig.MustGet("some_api.read_permission.token")
+    * Alternatively just call `appconfig.MustGet[string]("key")` and let it panic
+    * Fetch deeply nested keys with simple dot notation `appconfig.MustGet[string]("some_api.read_permission.token")`
 
 ## The CLI Tool
 
 Installation:
 
 ```bash
-go install github.com/mathiashsteffensen/secrets-manager@latest
+go install github.com/mathiashsteffensen/secrets-manager/v2@latest
 ```
 
 Building latest from source (requires just git, make* & Go):
@@ -89,10 +89,10 @@ Options and default values:
 Installation:
 
 ```bash
-go get github.com/mathiashsteffensen/secrets-manager
+go get github.com/mathiashsteffensen/secrets-manager/v2/appconfig
 ```
 
-Documentation: https://pkg.go.dev/github.com/mathiashsteffensen/secrets-manager/app_config
+Documentation: https://pkg.go.dev/github.com/mathiashsteffensen/secrets-manager/v2/appconfig
 
 This project follows semantic versioning and you can expect the public API to be frozen as long as you lock the major
 version. Read more about semantic versioning [here](https://semver.org/).
@@ -104,28 +104,28 @@ package main
 
 import (
     "fmt"
-    "github.com/mathiashsteffensen/secrets-manager/app_config"
+    "github.com/mathiashsteffensen/secrets-manager/v2/appconfig"
 )
 
 func init() {
     // Load encrypted file using specified key file
     // When GO_ENV is set to production the key file location will be ignored and instead the GO_MASTER_KEY env variable will be used
-    err := AppConfig.LoadEncrypted("./config/secrets.yml.enc", "./config/master.key")
+    err := appconfig.LoadEncrypted("./config/secrets.yml.enc", "./config/master.key")
     if err != nil {
         panic(err)
     }
-    // Load other YAML files into AppConfig
+    // Load other YAML files into appconfig
     // This is useful to keep all your configuration values in one place, this will not override other values if the keys already exist
-    err = AppConfig.Load("./config/env.yml")
+    err = appconfig.Load("./config/env.yml")
     if err != nil {
         panic(err)
     }
 }
 
 func main() {
-    // Check if a key exists before calling AppConfig.MustGet
-    if AppConfig.Exists("secret") {
-        secret := AppConfig.MustGet("secret")
+    // Check if a key exists before calling appconfig.MustGet
+    if appconfig.Exists("secret") {
+        secret := appconfig.MustGet[string]("secret")
 
         // Assuming a yaml file containing
         //  development:
@@ -135,8 +135,8 @@ func main() {
         // Prints "Hello World" to stdout
     }
 
-    // Or call AppConfig.Get and handle error
-    secret, err := AppConfig.Get("secret")
+    // Or call appconfig.Get and handle the error
+    secret, err := appconfig.Get[string]("secret")
 
     if err != nil {
         panic(err)

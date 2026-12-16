@@ -1,4 +1,4 @@
-module github.com/mathiashsteffensen/secrets-manager
+module github.com/mathiashsteffensen/secrets-manager/v2
 
 go 1.18
 

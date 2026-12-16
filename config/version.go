@@ -1,3 +1,3 @@
 package config
 
-const VERSION = "1.0.7"
+const VERSION = "2.0.1"

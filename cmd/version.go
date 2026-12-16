@@ -18,7 +18,7 @@ package cmd
 
 import (
 	"fmt"
-	"github.com/mathiashsteffensen/secrets-manager/config"
+	"github.com/mathiashsteffensen/secrets-manager/v2/config"
 
 	"github.com/spf13/cobra"
 )

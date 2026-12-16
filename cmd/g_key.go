@@ -22,7 +22,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/mathiashsteffensen/secrets-manager/internal/crypto"
+	"github.com/mathiashsteffensen/secrets-manager/v2/internal/crypto"
 	"github.com/spf13/cobra"
 )
 

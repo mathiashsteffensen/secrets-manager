@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/mathiashsteffensen/secrets-manager/appconfig"
+	"github.com/mathiashsteffensen/secrets-manager/v2/appconfig"
 	"github.com/spf13/cobra"
 )
 

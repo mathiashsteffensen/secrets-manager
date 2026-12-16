@@ -8,7 +8,7 @@ import (
 
 	"github.com/ghodss/yaml"
 	"github.com/ieee0824/go-deepmerge"
-	"github.com/mathiashsteffensen/secrets-manager/internal/files"
+	"github.com/mathiashsteffensen/secrets-manager/v2/internal/files"
 )
 
 type Config = map[string]any

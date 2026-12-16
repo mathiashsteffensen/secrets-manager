@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/mathiashsteffensen/secrets-manager/internal/crypto"
+	"github.com/mathiashsteffensen/secrets-manager/v2/internal/crypto"
 )
 
 func Decrypt(secrets []byte, key []byte) (decrypted []byte, err error) {

@@ -16,7 +16,7 @@ limitations under the License.
 
 package main
 
-import "github.com/mathiashsteffensen/secrets-manager/cmd"
+import "github.com/mathiashsteffensen/secrets-manager/v2/cmd"
 
 func main() {
 	cmd.Execute()
